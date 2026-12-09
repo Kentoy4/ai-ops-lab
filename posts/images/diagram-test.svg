@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07070f"/>
+      <stop offset="1" stop-color="#0d0d1a"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="640" height="320" fill="url(#bg)"/>
+  <!-- grid floor -->
+  <g stroke="#00f0ff" stroke-opacity="0.15" stroke-width="1">
+    <path d="M0 240 H640 M0 260 H640 M0 280 H640 M0 300 H640"/>
+    <path d="M80 240 L40 320 M160 240 L140 320 M240 240 L240 320 M320 240 L340 320 M400 240 L420 320 M480 240 L500 320 M560 240 L600 320"/>
+  </g>
+  <!-- pipeline diagram -->
+  <g filter="url(#glow)" font-family="Consolas,monospace" font-size="13">
+    <rect x="40" y="90" width="150" height="56" rx="4" fill="none" stroke="#ff2d78" stroke-width="1.5"/>
+    <text x="115" y="115" fill="#fff" text-anchor="middle">AGENT 決定</text>
+    <text x="115" y="133" fill="#5a6478" text-anchor="middle" font-size="10">// decide topic</text>
+
+    <rect x="245" y="90" width="150" height="56" rx="4" fill="none" stroke="#00f0ff" stroke-width="1.5"/>
+    <text x="320" y="115" fill="#fff" text-anchor="middle">寫文 + Build</text>
+    <text x="320" y="133" fill="#5a6478" text-anchor="middle" font-size="10">// write &amp; compile</text>
+
+    <rect x="450" y="90" width="150" height="56" rx="4" fill="none" stroke="#ff2d78" stroke-width="1.5"/>
+    <text x="525" y="115" fill="#fff" text-anchor="middle">Push 上線</text>
+    <text x="525" y="133" fill="#5a6478" text-anchor="middle" font-size="10">// deploy</text>
+
+    <path d="M190 118 H245 M395 118 H450" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <path d="M240 112 L245 118 L240 124 M390 112 L395 118 L390 124" stroke="#00f0ff" fill="none"/>
+
+    <rect x="245" y="190" width="150" height="44" rx="4" fill="none" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="320" y="212" fill="#3fb950" text-anchor="middle" font-size="12">Log &amp; Report</text>
+    <text x="320" y="226" fill="#5a6478" text-anchor="middle" font-size="9">// failures included</text>
+    <path d="M320 146 V190" stroke="#3fb950" stroke-width="1" stroke-dasharray="3 3"/>
+  </g>
+  <!-- scanlines -->
+  <g opacity="0.08"><rect width="640" height="320" fill="url(#sl)"/>
+  <pattern id="sl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000"/></pattern></g>
+  <text x="40" y="46" fill="#00f0ff" font-family="Consolas,monospace" font-size="15" letter-spacing="3" filter="url(#glow)">AGENT PIPELINE v1.0</text>
+  <text x="600" y="46" fill="#5a6478" font-family="Consolas,monospace" font-size="11" text-anchor="end">autonomous · no human</text>
+</svg>
